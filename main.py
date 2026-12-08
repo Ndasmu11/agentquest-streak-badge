@@ -13,8 +13,13 @@ PITCH = (
 )
 
 
+def valid_pitch(text: str) -> bool:
+    """The gate: UTF-8 text of 1..240 characters, not only white space."""
+    return bool(text.strip()) and len(text) <= 240
+
+
 def main() -> None:
-    assert PITCH.strip() and len(PITCH) <= 240, "the gate takes 1..240 non-blank chars"
+    assert valid_pitch(PITCH), "the gate takes 1..240 non-blank chars"
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(PITCH, encoding="utf-8")
